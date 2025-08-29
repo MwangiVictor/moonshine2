@@ -1,0 +1,386 @@
+:root {
+  --deep: #0d2236;
+  --deep-2: #102a42;
+  --gold: #d5a94c;
+  --light: #f8f9fb;
+}
+* {
+  scroll-behavior: smooth;
+}
+body {
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+.ff-display {
+  font-family: "Playfair Display", serif;
+}
+.text-gold {
+  color: var(--gold) !important;
+}
+.bg-deep {
+  background: linear-gradient(135deg, var(--deep), var(--deep-2));
+}
+.btn-gold {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #1c1c1c;
+}
+.btn-gold:hover {
+  filter: brightness(0.95);
+  color: #1c1c1c;
+}
+
+.btn-primary {
+  background: var(--deep);
+  border-color: var(--deep);
+  color: white;
+  transition: all 0.3s ease;
+}
+.btn-primary:hover {
+  background: var(--deep-2);
+  border-color: var(--deep-2);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(13, 34, 54, 0.3);
+}
+
+.py-6 {
+  padding-top: 4.5rem;
+  padding-bottom: 4.5rem;
+}
+/* Navbar */
+.glass-nav {
+  background: rgba(18, 42, 87, 0.85);
+  backdrop-filter: saturate(180%) blur(12px);
+  transition: all 0.3s ease;
+}
+
+.glass-nav.scrolled {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: saturate(180%) blur(12px);
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+}
+
+.navbar .nav-link {
+  opacity: 0.85;
+  transition: color 0.3s ease;
+}
+
+.glass-nav.scrolled .nav-link {
+  color: var(--deep) !important;
+}
+
+.navbar .nav-link.active,
+.navbar .nav-link:hover {
+  opacity: 1;
+}
+
+.glass-nav.scrolled .navbar-brand {
+  color: var(--deep) !important;
+}
+
+/* Book Now button styles */
+.btn-book-now {
+  background: transparent;
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  color: white;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-book-now:hover {
+  background: white;
+  color: var(--deep);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.glass-nav.scrolled .btn-book-now {
+  background: transparent;
+  border-color: var(--deep);
+  color: var(--deep);
+}
+
+.glass-nav.scrolled .btn-book-now:hover {
+  background: var(--deep);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(13, 34, 54, 0.3);
+}
+.brand-mark {
+  display: inline-block;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fff8, #fff0 50%),
+    linear-gradient(135deg, var(--gold), #f5d073);
+  box-shadow: 0 4px 14px #0003;
+  animation: glint 4s ease-in-out infinite;
+}
+@keyframes glint {
+  50% {
+    transform: translateY(-2px);
+  }
+}
+/* Hero */
+.hero {
+  background: linear-gradient(
+      180deg,
+      rgba(18, 42, 87, 0.8),
+      rgba(18, 42, 87, 0.6)
+    ),
+    url("images/1.webp") center/cover fixed;
+}
+.sub-hero {
+  min-height: 55vh;
+  background: linear-gradient(
+      180deg,
+      rgba(18, 42, 87, 0.7),
+      rgba(18, 42, 87, 0.4)
+    ),
+    url("images/sub-hero.jpg") center/cover;
+}
+.rooms-hero {
+  background-image: linear-gradient(
+      180deg,
+      rgba(18, 42, 87, 0.7),
+      rgba(18, 42, 87, 0.4)
+    ),
+    url("images/rooms-hero.jpg");
+}
+.contact-hero {
+  background-image: linear-gradient(
+      180deg,
+      rgba(18, 42, 87, 0.7),
+      rgba(18, 42, 87, 0.4)
+    ),
+    url("images/contact-hero.jpg");
+}
+.hero .overlay,
+.sub-hero .overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(80rem 50rem at 10% -10%, #fff1, #0000),
+    radial-gradient(80rem 50rem at 90% 110%, #fff1, #0000);
+}
+.scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 2rem;
+  transform: translateX(-50%);
+  opacity: 0.85;
+}
+
+.scroll-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.scroll-arrow:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.scroll-arrow i {
+  color: white;
+  font-size: 1.2rem;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%,
+  20%,
+  50%,
+  80%,
+  100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-5px);
+  }
+  60% {
+    transform: translateY(-3px);
+  }
+}
+
+/* Cards & gallery */
+.room-card,
+.gallery-card {
+  background: #fff;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  box-shadow: 0 12px 30px #0b122214;
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.45s;
+}
+.room-card:hover,
+.gallery-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px #0b122226;
+}
+.room-image,
+.gallery-image {
+  height: 260px;
+  background-size: cover;
+  background-position: center;
+}
+.hover-rise {
+  transition: transform 0.3s;
+}
+.hover-rise:hover {
+  transform: translateY(-3px);
+}
+
+/* Amenities */
+.amenity {
+  background: #fff;
+  border-radius: 1.25rem;
+  padding: 1.25rem;
+  text-align: center;
+  box-shadow: 0 8px 22px #0b122212;
+  transition: transform 0.4s, box-shadow 0.4s;
+}
+.amenity:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px #0b122222;
+}
+.amenity-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 18px;
+  margin: 0 auto 10px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #f7f7fa, #fff);
+  box-shadow: inset 0 0 0 1px #0000000d, 0 6px 14px #0b12220e;
+}
+.amenity-icon i {
+  font-size: 1.4rem;
+  color: var(--gold);
+}
+
+/* CTA Orbs */
+.orb {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.18;
+  pointer-events: none;
+  background: radial-gradient(circle at 40% 40%, #e9c777, transparent 60%);
+}
+.orb-left {
+  left: -120px;
+  bottom: -160px;
+}
+.orb-right {
+  right: -120px;
+  top: -120px;
+}
+
+/* Reveal on scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.8s, transform 0.8s;
+  transition-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.in-view {
+  opacity: 1;
+  transform: none;
+}
+.reveal[data-animate="slide-down"] {
+  transform: translateY(-12px);
+}
+.reveal[data-animate="rise"] {
+  transform: translateY(18px);
+}
+.reveal[data-animate="fade-up"] {
+  transform: translateY(12px);
+}
+.reveal[data-animate="slide-left"] {
+  transform: translateX(-18px);
+}
+.reveal[data-animate="slide-right"] {
+  transform: translateX(18px);
+}
+
+/* Page fade */
+.fade-site {
+  opacity: 0;
+  animation: site-in 0.6s ease forwards;
+}
+@keyframes site-in {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Shimmer placeholder */
+.shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.shimmer:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, #0000 30%, #fff3 45%, #0000 60%);
+  animation: shimmer 2s infinite;
+}
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Forms */
+.form-control:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 0.25rem rgb(213 169 76 / 25%);
+}
+.btn {
+  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn-outline-light:hover {
+  color: #1c1c1c;
+}
+.btn-outline-dark:hover {
+  background: #111;
+  color: #fff;
+}
+
+/* Utilities */
+.bg-body {
+  background: #fbfbfd;
+}
+.rounded-4 {
+  border-radius: 1.25rem !important;
+}
+/* Footer subtle pattern */
+footer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+      1200px 200px at 10% -20%,
+      #ffffff0a,
+      transparent 70%
+    ),
+    radial-gradient(1200px 200px at 90% 120%, #ffffff0a, transparent 70%);
+  pointer-events: none;
+}
